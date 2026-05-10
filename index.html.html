@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>UI/UX Design Service - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --primary: #5B4EFF;
+    --primary-light: #7B70FF;
+    --primary-dark: #3D32E0;
+    --bg: #f5f5ff;
+    --white: #ffffff;
+    --dark: #1a1a2e;
+    --gray: #888;
+    --light-gray: #f0f0fb;
+    --border: #e0e0f0;
+    --text: #2d2d4e;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    background: var(--white);
+    padding: 14px 50px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    box-shadow: 0 2px 20px rgba(91,78,255,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    animation: slideDown 0.5s ease;
+  }
+
+  @keyframes slideDown {
+    from { transform: translateY(-60px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--dark);
+    text-decoration: none;
+  }
+
+  .logo-icon {
+    background: var(--primary);
+    color: white;
+    width: 36px; height: 36px;
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Space Mono', monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: -1px;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 34px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 600;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .btn-primary {
+    background: var(--primary);
+    color: white;
+    border: none;
+    padding: 12px 26px;
+    border-radius: 10px;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.25s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .btn-primary:hover {
+    background: var(--primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(91,78,255,0.38);
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: linear-gradient(135deg, #edeeff 0%, #f7f5ff 55%, #ece8ff 100%);
+    padding: 80px 80px 70px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 40px;
+    position: relative;
+    overflow: hidden;
+    min-height: 420px;
+    animation: fadeUp 0.7s ease both;
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(91,78,255,0.10) 0%, transparent 65%);
+    top: -150px; left: -120px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(91,78,255,0.07) 0%, transparent 65%);
+    bottom: -80px; right: 60px;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+
+  .hero-text {
+    flex: 1;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.1s ease both;
+  }
+
+  .hero-text h1 {
+    font-size: 52px;
+    font-weight: 900;
+    line-height: 1.12;
+    color: var(--dark);
+    margin-bottom: 14px;
+  }
+
+  .hero-text h1 span { color: var(--primary); }
+
+  .hero-text p {
+    font-size: 16px;
+    color: var(--gray);
+    margin-bottom: 34px;
+    line-height: 1.8;
+    max-width: 340px;
+  }
+
+  /* ===== PHONE MOCKUP ===== */
+  .hero-visual {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+
+  .phone-stage {
+    position: relative;
+    width: 280px;
+    height: 310px;
+  }
+
+  .phone {
+    position: absolute;
+    background: white;
+    border-radius: 22px;
+    box-shadow: 0 24px 64px rgba(91,78,255,0.22);
+    padding: 14px 12px;
+    animation: float 3.2s ease-in-out infinite;
+  }
+
+  .phone-a {
+    width: 136px;
+    left: 10px;
+    top: 40px;
+    z-index: 2;
+    animation-delay: 0s;
+  }
+
+  .phone-b {
+    width: 136px;
+    right: 0;
+    top: 0;
+    z-index: 3;
+    animation-delay: 0.6s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-10px); }
+  }
+
+  .ph-label {
+    font-size: 9px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 3px;
+  }
+
+  .ph-sub {
+    font-size: 7.5px;
+    color: var(--gray);
+    margin-bottom: 8px;
+  }
+
+  .ph-number {
+    font-size: 24px;
+    font-weight: 900;
+    color: var(--dark);
+    line-height: 1;
+    margin-bottom: 8px;
+  }
+
+  .ph-chip {
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    padding: 8px 10px;
+    margin-bottom: 8px;
+  }
+
+  .ph-chip .lbl { font-size: 7px; opacity: 0.8; }
+  .ph-chip .val { font-size: 20px; font-weight: 900; }
+
+  .bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 44px;
+  }
+
+  .bar {
+    flex: 1;
+    border-radius: 3px 3px 0 0;
+    background: var(--primary);
+  }
+
+  /* ===== WHAT YOU GET ===== */
+  .section-wrap {
+    padding: 64px 80px;
+  }
+
+  .section-wrap.white { background: white; }
+  .section-wrap.tinted { background: var(--bg); }
+
+  .s-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: 800;
+    color: var(--dark);
+    margin-bottom: 10px;
+  }
+
+  .s-line {
+    width: 50px; height: 3px;
+    background: var(--primary);
+    border-radius: 2px;
+    margin: 0 auto 44px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+  }
+
+  .feat-card {
+    background: var(--light-gray);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 28px 20px;
+    text-align: center;
+    transition: all 0.3s;
+  }
+
+  .feat-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 14px 36px rgba(91,78,255,0.13);
+    border-color: var(--primary-light);
+  }
+
+  .feat-icon {
+    width: 58px; height: 58px;
+    background: white;
+    border-radius: 15px;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+    font-size: 26px;
+    box-shadow: 0 4px 14px rgba(91,78,255,0.1);
+  }
+
+  .feat-card h3 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--dark);
+    line-height: 1.6;
+  }
+
+  /* ===== PRICING ===== */
+  .price-wrap {
+    text-align: center;
+  }
+
+  .price-card {
+    display: inline-block;
+    background: var(--primary);
+    color: white;
+    border-radius: 22px;
+    padding: 34px 50px;
+    min-width: 260px;
+    box-shadow: 0 20px 50px rgba(91,78,255,0.38);
+    animation: popIn 0.5s ease both;
+  }
+
+  @keyframes popIn {
+    from { transform: scale(0.92); opacity: 0; }
+    to   { transform: scale(1); opacity: 1; }
+  }
+
+  .price-badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 5px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 18px;
+  }
+
+  .price-num {
+    font-size: 58px;
+    font-weight: 900;
+    line-height: 1;
+    margin-bottom: 12px;
+  }
+
+  .price-desc {
+    font-size: 15px;
+    opacity: 0.88;
+    line-height: 1.7;
+  }
+
+  /* ===== SAMPLE PREVIEW ===== */
+  .preview-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+  }
+
+  .prev-card {
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    height: 170px;
+    position: relative;
+  }
+
+  .prev-dark {
+    background: linear-gradient(135deg, #16163a 0%, #252566 100%);
+    display: flex;
+  }
+
+  .mock-sb {
+    width: 58px;
+    background: rgba(255,255,255,0.04);
+    padding: 14px 8px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .mock-dot {
+    width: 28px; height: 6px;
+    background: rgba(255,255,255,0.18);
+    border-radius: 3px;
+  }
+
+  .mock-dot.on { background: var(--primary-light); }
+
+  .mock-body {
+    flex: 1;
+    padding: 14px 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  .stat-row {
+    display: flex;
+    gap: 8px;
+  }
+
+  .stat-box {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border-radius: 8px;
+    height: 38px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+  }
+
+  .stat-v { font-size: 11px; font-weight: 800; color: white; }
+  .stat-l { font-size: 7px; color: rgba(255,255,255,0.45); }
+
+  .trow {
+    height: 9px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 3px;
+  }
+
+  .prev-light {
+    background: linear-gradient(135deg, #edeeff 0%, #e0d9ff 100%);
+    padding: 24px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .prev-light .we { font-size: 13px; color: var(--gray); font-weight: 600; }
+  .prev-light .dp { font-size: 22px; font-weight: 900; color: var(--primary); }
+  .prev-light .sub { font-size: 11px; color: var(--gray); line-height: 1.6; }
+
+  .orb {
+    position: absolute;
+    width: 90px; height: 90px;
+    background: linear-gradient(135deg, var(--primary), #a594ff);
+    border-radius: 50%;
+    right: -24px; bottom: -24px;
+    opacity: 0.25;
+  }
+
+  .rocket {
+    position: absolute;
+    right: 20px; bottom: 18px;
+    font-size: 42px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    color: white;
+    text-align: center;
+    padding: 32px 40px;
+  }
+
+  .foot-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 8px;
+  }
+
+  .foot-icon {
+    background: var(--primary);
+    width: 32px; height: 32px;
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+  }
+
+  .foot-copy {
+    font-size: 13px;
+    opacity: 0.45;
+    margin-bottom: 16px;
+  }
+
+  .socials {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+  }
+
+  .socials a {
+    color: rgba(255,255,255,0.4);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: color 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .socials a:hover { color: white; }
+
+  /* ===== SCROLL REVEAL ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.in { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="page1-home.html" class="logo">
+    <div class="logo-icon">UI</div>
+    UI/UX Design Service
+  </a>
+  <ul class="nav-links">
+    <li><a href="#">الرئيسية</a></li>
+    <li><a href="#">الأسعار</a></li>
+    <li><a href="#">أمثلة</a></li>
+  </ul>
+  <a href="page2-order.html" class="btn-primary">اطلب الخدمة الآن →</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <h1>UI/UX Design<br><span>Service</span></h1>
+    <p>تصميم واجهات حديثة مع تجربة مستخدم<br>سهلة وجذابة</p>
+    <a href="page2-order.html" class="btn-primary">اطلب الخدمة الآن →</a>
+  </div>
+
+  <div class="hero-visual">
+    <div class="phone-stage">
+
+      <!-- Phone A: Dashboard -->
+      <div class="phone phone-a">
+        <div class="ph-label">Hello, Ahmed</div>
+        <div class="ph-sub">Dashboard</div>
+        <div class="ph-sub">Total Projects</div>
+        <div class="ph-number">24</div>
+        <div class="bars">
+          <div class="bar" style="height:55%;opacity:0.55;"></div>
+          <div class="bar" style="height:75%;opacity:0.7;"></div>
+          <div class="bar" style="height:45%;opacity:0.5;"></div>
+          <div class="bar" style="height:100%;opacity:1;"></div>
+          <div class="bar" style="height:65%;opacity:0.65;"></div>
+          <div class="bar" style="height:82%;opacity:0.8;"></div>
+        </div>
+      </div>
+
+      <!-- Phone B: Statistics -->
+      <div class="phone phone-b">
+        <div class="ph-label">Statistics</div>
+        <div class="ph-chip">
+          <div class="lbl">Total Clients</div>
+          <div class="val">128</div>
+        </div>
+        <div class="bars">
+          <div class="bar" style="background:#a594ff;height:60%;opacity:0.7;"></div>
+          <div class="bar" style="background:#a594ff;height:88%;opacity:0.85;"></div>
+          <div class="bar" style="background:#a594ff;height:52%;opacity:0.65;"></div>
+          <div class="bar" style="background:#a594ff;height:100%;opacity:1;"></div>
+          <div class="bar" style="background:#a594ff;height:72%;opacity:0.75;"></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- WHAT YOU GET -->
+<section class="section-wrap white reveal">
+  <div class="s-title">What You Get</div>
+  <div class="s-line"></div>
+  <div class="features-grid">
+    <div class="feat-card">
+      <div class="feat-icon">🖥️</div>
+      <h3>تصميم صفحتين<br>(موبايل أو ويب)</h3>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🖼️</div>
+      <h3>PNG / JPG<br>عالية الجودة</h3>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🎨</div>
+      <h3>تصميم متناسق<br>مع هوية المشروع</h3>
+    </div>
+    <div class="feat-card">
+      <div class="feat-icon">🔄</div>
+      <h3>تعديل مجاني واحد<br>بعد التسليم</h3>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section-wrap tinted reveal">
+  <div class="s-title">Pricing</div>
+  <div class="s-line"></div>
+  <div class="price-wrap">
+    <div class="price-card">
+      <div class="price-badge">Basic Package</div>
+      <div class="price-num">$5</div>
+      <div class="price-desc">تصميم UI/UX احترافي<br>صفحتين فقط</div>
+    </div>
+  </div>
+</section>
+
+<!-- SAMPLE PREVIEW -->
+<section class="section-wrap white reveal">
+  <div class="s-title">Sample Preview</div>
+  <div class="s-line"></div>
+  <div class="preview-grid">
+
+    <!-- Dark dashboard mockup -->
+    <div class="prev-card prev-dark">
+      <div class="mock-sb">
+        <div class="mock-dot on"></div>
+        <div class="mock-dot"></div>
+        <div class="mock-dot"></div>
+        <div class="mock-dot"></div>
+        <div class="mock-dot"></div>
+      </div>
+      <div class="mock-body">
+        <div class="stat-row">
+          <div class="stat-box"><div class="stat-v">2,543</div><div class="stat-l">Orders</div></div>
+          <div class="stat-box"><div class="stat-v">1,327</div><div class="stat-l">Users</div></div>
+          <div class="stat-box"><div class="stat-v">$23K</div><div class="stat-l">Revenue</div></div>
+        </div>
+        <div class="trow"></div>
+        <div class="trow" style="width:82%;"></div>
+        <div class="trow"></div>
+        <div class="trow" style="width:91%;"></div>
+        <div class="trow" style="width:68%;"></div>
+      </div>
+    </div>
+
+    <!-- Light promo card -->
+    <div class="prev-card prev-light">
+      <div class="we">We create</div>
+      <div class="dp">Digital Products</div>
+      <div class="sub">Professional UI/UX design<br>for web and mobile apps</div>
+      <div class="orb"></div>
+      <div class="rocket">🚀</div>
+    </div>
+
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="foot-logo">
+    <div class="foot-icon">🎨</div>
+    UI/UX Design Service
+  </div>
+  <div class="foot-copy">© 2026 All Rights Reserved.</div>
+  <div class="socials">
+    <a href="#">f</a>
+    <a href="#">𝕏</a>
+    <a href="#">ig</a>
+    <a href="#">in</a>
+  </div>
+</footer>
+
+<script>
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+</body>
+</html>
